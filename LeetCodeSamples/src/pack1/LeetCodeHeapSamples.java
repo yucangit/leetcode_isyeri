@@ -1,11 +1,16 @@
 package pack1;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Map;
 import java.util.Map.Entry;
+
+import javax.security.auth.PrivateCredentialPermission;
+
 import java.util.HashMap;
 import java.util.Set;
 import java.util.SortedSet;
@@ -13,6 +18,7 @@ import java.util.TreeSet;
 import java.util.HashSet;
 
 import java.util.PriorityQueue;
+import java.util.Queue;
 
 public class LeetCodeHeapSamples 
 {
@@ -1266,12 +1272,21 @@ public class LeetCodeHeapSamples
     {
     	/*
 		  Tarih         : 21.11.2026
+<<<<<<< HEAD
 		  Durum         : Çözüldü. 
 		  Problem Adi   : 692. Top K Frequent Words
 		  Problem Link  : https://leetcode.com/problems/top-k-frequent-words/description/
 		  Algoritma     : maxHeap
 		  Diger         : 
 		*/    	    	
+=======
+		  Durum         : Çözüldü.
+		  Problem Adi   : 692. Top K Frequent Words
+		  Problem Link  : https://leetcode.com/problems/top-k-frequent-words/description/
+		  Algoritma     : MaxHeap.
+		  Diger         : 
+		*/
+>>>>>>> branch 'main' of https://github.com/yucangit/leetcode_isyeri.git
     	
     	Map<String, Integer> mapFreq = new HashMap<>();
     	
@@ -1280,9 +1295,17 @@ public class LeetCodeHeapSamples
     		mapFreq.put(word, mapFreq.getOrDefault(word, 0)+1);
     	}
     	
+<<<<<<< HEAD
     	PriorityQueue<Object[]> maxHeap = new PriorityQueue<>((arr1,arr2) ->       //arr[], 0->word, 1->frequency
+=======
+    	PriorityQueue<Object[]> maxHeap = new PriorityQueue<>((arr1,arr2) ->     //arr[0] -> Word, arr[1]->frequency
+>>>>>>> branch 'main' of https://github.com/yucangit/leetcode_isyeri.git
     		{
+<<<<<<< HEAD
     			int comp = Integer.compare((int)arr2[1], (int)arr1[1]);            //frekansý büyük olana göre sýralanýr.
+=======
+    			int comp = Integer.compare((int)arr2[1], (int)arr1[1]);
+>>>>>>> branch 'main' of https://github.com/yucangit/leetcode_isyeri.git
     			if(comp==0)
     				return ((String)arr1[0]).compareTo( (String)arr2[0]); 
     			return comp;
@@ -1306,53 +1329,385 @@ public class LeetCodeHeapSamples
     
     public long maxSum(int[][] grid, int[] limits, int k) 
     {
+<<<<<<< HEAD
 		return 0;
         
     }
     
+=======
+    	/*
+		  Tarih         : 23.11.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 3462. Maximum Sum With at Most K Elements
+		  Problem Link  : https://leetcode.com/problems/maximum-sum-with-at-most-k-elements/description
+		  Algoritma     : MaxHeap
+		  Diger         : 
+		*/
+		    	
+    	int rowCount = grid.length;
+    	int colCount = grid[0].length;
+    	
+    	PriorityQueue<Integer> []maxHeadArr = new PriorityQueue[rowCount];
+    	
+    	for(int i=0; i<rowCount; i++) 
+    	{
+    		maxHeadArr[i] = new PriorityQueue<>((a,b) -> b-a);          //converted to max array
+    		
+    		for(int j=0; j<colCount; j++) 
+    		{
+    			maxHeadArr[i].add(grid[i][j]);
+    		}    		
+    	}
+    	    	
+    	
+    	PriorityQueue<Integer> maxHeap2 = new PriorityQueue<>((a,b)->b-a);      //converted to max array
+    	
+    	for(int i=0; i<rowCount; i++) 
+    	{
+    		for(int j=0; j<colCount && j<limits[i]; j++) 
+    		{
+    			maxHeap2.add(maxHeadArr[i].poll());
+    		}
+    	}
+    	
+    	long sum =0;
+    	for(int i=0; i<k && !maxHeap2.isEmpty(); i++)
+    		sum += maxHeap2.poll();
+    	
+    	return sum;
+    	
+    }
+    
+   
+    public int[] findDiagonalOrder(List<List<Integer>> nums) 
+    {
+    	/*
+		  Tarih         : 23.11.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 1424. Diagonal Traverse II
+		  Problem Link  : https://leetcode.com/problems/diagonal-traverse-ii/description/ 
+		  Algoritma     : minHeap
+		  Diger         : Önce satir ve sütun indexlerinin toplamý min olan önceliklendirilir, eðer aynýlarsa satir indexi büyük olan önceliklendirilir.
+		*/		
+    	
+    	PriorityQueue<int[]> minHeap = new PriorityQueue<>((arr1, arr2)->      //i,j, num
+	    	{
+	    		int comp =  Integer.compare(arr1[0]+arr1[1], arr2[0]+arr2[1] );       //satir ve sütun indexlerinin toplamý küçük olan öncelikli olsun
+	    		if(comp==0) return arr2[0] - arr1[0];                                 //toplamlar eþitse satir indexi daha büyük olan öncelikli olsun
+	    		return comp;
+	    	}
+    	);
+    	
+    	int elmCount =0;
+    	
+    	for(int i=0; i<nums.size(); i++) 
+    	{
+    		for(int j=0; j<nums.get(i).size(); j++) 
+    		{
+    			minHeap.add(new int[] {i, j, nums.get(i).get(j)});
+    			elmCount++;
+    		}
+    	}
+    	
+    	int [] result = new int[elmCount];
+    	
+    	for(int i=0; i<elmCount; i++) 
+    	{
+    		result[i] = minHeap.poll()[2];
+    	}
+    		 
+    	return result;
+    	
+    }
+    
+    public static String reorganizeString(String s) 
+    {
+    	/*
+		  Tarih         : 23.11.2026
+		  Durum         : Çözüldü. (Bir çözümden yardým alýndý.)
+		  Problem Adi   : 767. Reorganize String
+		  Problem Link  : https://leetcode.com/problems/reorganize-string/description/ 
+		  Algoritma     : 
+		  Diger         : 
+		*/		
+    	
+        PriorityQueue<Object[]> maxHeapFreq = new PriorityQueue<>( (arr1, arr2) ->
+    		{
+    			int comp = Integer.compare((int)arr2[1], (int)arr1[1]);
+    			if(comp==0)
+    				return (char)arr1[0]-(char)arr2[0];
+    			return comp;
+    		}
+        );          
+        
+        int []freqCh = new int['z'-'a'+1];
+        
+        for(char ch:s.toCharArray())
+        	freqCh[ch-'a']++;
+        
+        for(int i=0; i<freqCh.length; i++) 
+        {
+        	if(freqCh[i]==0) 
+        		continue;
+        	maxHeapFreq.add(new Object[] { (char)('a' + i), freqCh[i]} );
+        }
+        
+        StringBuilder sb = new StringBuilder();
+        Object [] prev = new Object[] {'.', 0};
+        Object [] curr = null;
+                       
+        while( !maxHeapFreq.isEmpty() ) 
+        {        	        	        
+        	curr = maxHeapFreq.poll();        	
+        	
+        	char ch = (char)curr[0];        	
+        	
+        	sb.append(ch);        	        	
+        	
+        	if((int)prev[1]>0) 
+        	{  
+    			maxHeapFreq.add(prev);
+        	}
+        	
+        	curr[1] = (int)curr[1] - 1;        	//frekans bir azaltýlýr.
+        	        		
+        	prev = curr;        	        	        	
+        }        
+        
+        String resultStr = sb.toString();
+        
+        return resultStr.length()==s.length() ? resultStr  : "";        
+    }
+    
+    class EventManager 
+    {
+    	/*
+    	  Tarih         : 24.11.2026
+    	  Durum         : Çözüldü.
+    	  Problem Adi   : 3885. Design Event Manager
+    	  Problem Link  : https://leetcode.com/problems/design-event-manager/description/ 
+    	  Algoritma     : MaxHeap (lazy)
+    	  Diger         : 
+    	*/	
+    	
+    	PriorityQueue<int[]> maxEventHeap;               //eventId, priority
+    	Map<Integer, Integer> mapEvent;                  //eventId, priority
+    	
+        public EventManager(int[][] events) 
+        {
+        	maxEventHeap = new PriorityQueue<>( (e1, e2) -> 
+            	{
+            		int comp = Integer.compare(e2[1], e1[1]);
+            		if(comp==0)
+            			return Integer.compare(e1[0], e2[0]);
+            		return comp;
+            	}
+        	);
+        	
+        	mapEvent = new HashMap<>();    
+        	
+        	for(int []event : events) 
+        	{    		
+        		mapEvent.put(event[0], event[1]);
+        		maxEventHeap.add(event);
+        	}            
+        }
+        
+        public void updatePriority(int eventId, int newPriority) 
+        {    
+        	mapEvent.put(eventId, newPriority);
+        	maxEventHeap.add(new int[] {eventId, newPriority} );
+        }
+        
+        public int pollHighest() 
+        {
+        	int idxOfHighestEvent = -1;
+        	
+        	while(!maxEventHeap.isEmpty()) 
+        	{
+        		int [] e1 = maxEventHeap.poll();
+        		
+        		if(!mapEvent.containsKey(e1[0])) 
+        			continue;
+        		
+        		int validPriority = mapEvent.get(e1[0]);
+        		
+        		if(e1[1] == validPriority) 
+        		{
+        			idxOfHighestEvent = e1[0];
+        			mapEvent.remove(e1[0]);
+        			break;
+        		}
+        	}
+        	
+        	return idxOfHighestEvent;
+        }
+    }
+
+    public static List<Integer> findClosestElements(int[] arr, int k, int x) 
+    {
+    	/*
+		  Tarih         : 24.11.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 658. Find K Closest Elements
+		  Problem Link  : https://leetcode.com/problems/find-k-closest-elements/description
+		  Algoritma     : 
+		  Diger         : 
+		*/		
+
+    	PriorityQueue<Integer> minHeap = new PriorityQueue<>((a,b)-> 
+	    	{
+	    		
+	    		int comp = Integer.compare( Math.abs(x-a), Math.abs(x-b) );
+	    		if(comp==0)
+	    			return Integer.compare(a, b);
+	    		
+	    		return comp;
+    		}
+    	);
+    	
+    	for(int num : arr)
+    		minHeap.add(num);
+    	
+    	List<Integer> ans = new ArrayList<>();
+    	for(int i=0; i<k;i++)
+    		ans.add(minHeap.poll());
+    	
+    	Collections.sort(ans);
+    	
+		return ans;        
+    }
+        
+>>>>>>> branch 'main' of https://github.com/yucangit/leetcode_isyeri.git
     class SmallestInfiniteSet 
     {
-    	Set<Integer> removedNumsSet;
+    	/*
+		  Tarih         : 25.11.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 2336. Smallest Number in Infinite Set
+		  Problem Link  : https://leetcode.com/problems/smallest-number-in-infinite-set/description
+		  Algoritma     : MinHeap
+		  Diger         : 
+		*/		
+
+    	PriorityQueue<Integer> minHeapRemovedAndAddedLater;
     	int smallestNum;
 
         public SmallestInfiniteSet() 
         {
-        	removedNumsSet = new HashSet<>();
+        	minHeapRemovedAndAddedLater = new PriorityQueue<>();
         	smallestNum = 1;
         }
         
         public int popSmallest() 
         {        
-        	int nextSmallestNum = smallestNum + 1;
+        	int smallestNum2 = smallestNum;
+        	        	        	
+        	if(!minHeapRemovedAndAddedLater.isEmpty()) 
+        		smallestNum2 = minHeapRemovedAndAddedLater.poll();        	
+        	else        	
+        		this.smallestNum++;
         	
-        	boolean isFound = false;
-        	
-        	while(!isFound) 
-        	{
-        		if(removedNumsSet.contains(nextSmallestNum)) 
-        			nextSmallestNum++;
-        		else 
-        			break;
-        	}
-        	
-        	
-        	removedNumsSet.add(smallestNum);
-        	
-			return smallestNum-1;            
+    		return smallestNum2;            
         }
         
         public void addBack(int num) 
         {
-        	if(!removedNumsSet.contains(num)) {}
-        	else
+        	if(!minHeapRemovedAndAddedLater.contains(num)  && smallestNum>num) 
         	{
-        		removedNumsSet.remove(num);
-        		if(num<smallestNum)   smallestNum = num;
-        		
-        	}
+        		minHeapRemovedAndAddedLater.add(num);   
+        	}        	
         }
     }
     
+
+    
+    public static int[] rearrangeBarcodes(int[] barcodes) 
+    {
+    	
+    	//henüz çözülmedi(25.11.2026)
+    	PriorityQueue<int[]> maxFreqHeap = new PriorityQueue<>((arr1,arr2)->      //arr[] = {val, freq}
+	    	{
+	    		int comp = Integer.compare(arr2[1],arr1[1]);        //once frekanslar karsilastirilir
+	    		if(comp==0)
+	    			return Integer.compare(arr1[0],arr2[0]);              //frekanslar  ayný ise sayýlarýn kendisi karsilastirilir. Bu ikinci kisim olmasa da olurdu.
+	    		return comp;
+	    	}
+    	);
+    	
+    	int [] freqCh = new int[10000+1];
+    	
+    	for(int num:barcodes)
+    		freqCh[num]++;
+    	
+    	int barCount=0;
+    	
+    	for(int i=0; i<10000; i++) 
+    	{
+    		int freq = freqCh[i];
+    		
+    		if(freq==0) continue;
+    		
+    		maxFreqHeap.add(new int[] {i, freqCh[i]});    		
+    		barCount += freqCh[i];
+    	}
+    	
+    	int [] newBarcode = new int[barCount];
+    		
+    	int [] prev = maxFreqHeap.poll();
+    	newBarcode[0] = prev[0];
+    	prev[1]--;
+    	
+    	for(int i=1; i<barCount; i++) 
+    	{    		    	
+    		int []curr = maxFreqHeap.poll();
+    		
+    		newBarcode[i] = curr[0];
+    		
+    		if(prev[1]>0)
+    			maxFreqHeap.add(prev);
+    		
+    		prev=curr;
+    	}    	
+    	
+    	return newBarcode;
+        
+    }
+    
+    class NumberContainers 
+    {
+    	
+    	HashMap<Integer, Integer> mapIdxNumber;    //index, number
+    	HashMap<Integer,PriorityQueue<Integer>> mapNumberIdxHeap;
+
+        public NumberContainers() 
+        {
+        	mapIdxNumber = new HashMap<>();     //index, number
+        	mapNumberIdxHeap = new HashMap<>();
+        }
+        
+        public void change(int index, int number) 
+        {        	
+        	mapIdxNumber.put(index, number);           //yoksa ekler, varsa replace yapar.
+        }
+        
+        public int find(int number) 
+        {
+			return number;
+            
+        }
+    }
+    
+    
+    
+    public int smallestChair(int[][] times, int targetFriend) 
+    {
+    	int minSeatPointer = 0;
+    	PriorityQueue<Integer> minSeatHeap = new PriorityQueue<>();    //minHeap
+		
+    	return minSeatPointer;    	    	
+    }
+        
     public void testCases() 
     {
 		/*
@@ -1451,6 +1806,7 @@ public class LeetCodeHeapSamples
 		int [] y = {13,11,13,11};
 		int index = 1;		
 		int result = maxSumDistinctTriplet(x,y);
+<<<<<<< HEAD
 		System.out.println(result);
 		*/
     }
@@ -1463,9 +1819,74 @@ public class LeetCodeHeapSamples
 		int []k = {2};
 		int index = 0;		
 		List<String> result = topKFrequent(words[index],k[index]);
+=======
+>>>>>>> branch 'main' of https://github.com/yucangit/leetcode_isyeri.git
 		System.out.println(result);
+		*/
+    
+    	/*
+    	String []str = {"aaaaabbc","tndsewnllhrtwsvxenkscbivijfqnysamckzoyfnapuotmdexzkkrpmppttficzerdndssuveompqkemtbwbodrhwsfpbmkafpwyedpcowruntvymxtyyejqtajkcjakghtdwmuygecjncxzcxezgecrxonnszmqmecgvqqkdagvaaucewelchsmebikscciegzoiamovdojrmmwgbxeygibxxltemfgpogjkhobmhwquizuwvhfaiavsxhiknysdghcawcrphaykyashchyomklvghkyabxatmrkmrfsppfhgrwywtlxebgzmevefcqquvhvgounldxkdzndwybxhtycmlybhaaqvodntsvfhwcuhvuccwcsxelafyzushjhfyklvghpfvknprfouevsxmcuhiiiewcluehpmzrjzffnrptwbuhnyahrbzqvirvmffbxvrmynfcnupnukayjghpusewdwrbkhvjnveuiionefmnfxao"};
+		int index = 1;		
+		String result = reorganizeString(str[index]);
+		System.out.println(result);
+		*/
+    
+    	/*
+    	int [][][] events = new int[][][]{ { {9,4}, {13,8}, {11,6} } , {{20,6},{13,2},{14,7},{17,2}} };
+		EventManager eventManager = new  EventManager(events[1]);   // Initializes the manager with two events
+		//eventManager.updatePriority(13,5); // return 7
+		//int a = eventManager.pollHighest(); // return 4
+		
+		//[13,8],[13,1],[13,8],[],[],[20,5]
+		eventManager.updatePriority(13,8);
+		eventManager.updatePriority(13,1);
+		eventManager.updatePriority(13,8);
+		int a = eventManager.pollHighest();
+		System.out.println(a);
+		a = eventManager.pollHighest();
+		System.out.println(a);
+		eventManager.updatePriority(20,5);
+		*/
+    
+    	/*
+		int  [] arr = {2,4};
+		int k=1;
+		int x = 3;						
+		int index = 1;		
+		List<Integer> result = findClosestElements(arr, k, x);
+		System.out.println(result);
+		*/
+    
+    	/*
+    	SmallestInfiniteSet smallestInfiniteSet = new SmallestInfiniteSet();
+		smallestInfiniteSet.addBack(2);    // 2 is already in the set, so no change is made.
+		smallestInfiniteSet.popSmallest(); // return 1, since 1 is the smallest number, and remove it from the set.
+		smallestInfiniteSet.popSmallest(); // return 2, and remove it from the set.
+		smallestInfiniteSet.popSmallest(); // return 3, and remove it from the set.
+		smallestInfiniteSet.addBack(1);    // 1 is added back to the set.		
+		smallestInfiniteSet.popSmallest(); // return 1, since 1 was added back to the set and
+		                                   // is the smallest number, and remove it from the set.
+		smallestInfiniteSet.popSmallest(); // return 4, and remove it from the set.
+		smallestInfiniteSet.popSmallest(); // return 5, and remove it from the set.
+		*/
+    }
+        
+	
+	public static void main(String []args) 
+	{		
+		
+		/*
+		int  [][] barcodes = {{1,1,1,2,2,2}, {1,1,2}};					
+		int index = 1;		
+		int[] result = rearrangeBarcodes(barcodes[index]);
+		System.out.println(Arrays.toString(result));
+		*/
+		
 		
 		
 		
 	}
 }
+
+
+
