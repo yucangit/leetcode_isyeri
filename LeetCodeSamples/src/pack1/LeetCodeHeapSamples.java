@@ -1262,8 +1262,17 @@ public class LeetCodeHeapSamples
     	
     }
     
-    public List<String> topKFrequent(String[] words, int k) 
+    public static List<String> topKFrequent(String[] words, int k) 
     {
+    	/*
+		  Tarih         : 21.11.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 692. Top K Frequent Words
+		  Problem Link  : https://leetcode.com/problems/top-k-frequent-words/description/
+		  Algoritma     : maxHeap
+		  Diger         : 
+		*/    	    	
+    	
     	Map<String, Integer> mapFreq = new HashMap<>();
     	
     	for(String word:words) 
@@ -1271,9 +1280,9 @@ public class LeetCodeHeapSamples
     		mapFreq.put(word, mapFreq.getOrDefault(word, 0)+1);
     	}
     	
-    	PriorityQueue<Object[]> maxHeap = new PriorityQueue<>((arr1,arr2) -> 
+    	PriorityQueue<Object[]> maxHeap = new PriorityQueue<>((arr1,arr2) ->       //arr[], 0->word, 1->frequency
     		{
-    			int comp = Integer.compare((int)arr1[1], (int)arr2[1]);
+    			int comp = Integer.compare((int)arr2[1], (int)arr1[1]);            //frekansý büyük olana göre sýralanýr.
     			if(comp==0)
     				return ((String)arr1[0]).compareTo( (String)arr2[0]); 
     			return comp;
@@ -1293,6 +1302,12 @@ public class LeetCodeHeapSamples
     	}
     	
     	return result;
+    }
+    
+    public long maxSum(int[][] grid, int[] limits, int k) 
+    {
+		return 0;
+        
     }
     
     class SmallestInfiniteSet 
@@ -1430,17 +1445,27 @@ public class LeetCodeHeapSamples
 		double result = maximumSum(nums[index]);
 		System.out.println(result);
 		*/
+    
+    	/*
+    	int [] x = {19,15,7,13 };
+		int [] y = {13,11,13,11};
+		int index = 1;		
+		int result = maxSumDistinctTriplet(x,y);
+		System.out.println(result);
+		*/
     }
         
 	
 	public static void main(String []args) 
 	{					
 				
-		int [] x = {19,15,7,13 };
-		int [] y = {13,11,13,11};
-		int index = 1;		
-		int result = maxSumDistinctTriplet(x,y);
+		String[][] words = {{"i","love","leetcode","i","love","coding"}};
+		int []k = {2};
+		int index = 0;		
+		List<String> result = topKFrequent(words[index],k[index]);
 		System.out.println(result);
+		
+		
 		
 	}
 }
