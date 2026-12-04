@@ -211,6 +211,7 @@ public class LeetCodeOther {
     public static String multiply(String num1, String num2) 
     {    	
     	//yapiliyor(04.12.2026)
+    	//link: https://leetcode.com/problems/multiply-strings/description/
     	
     	int size1 = num1.length();
     	int size2 = num2.length();
