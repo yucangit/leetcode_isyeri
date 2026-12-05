@@ -21,8 +21,7 @@ import java.util.PriorityQueue;
 import java.util.Queue;
 
 public class LeetCodeHeapSamples 
-{
-	
+{	
 	public int[] numberGame(int[] nums) 
     {
 		/*
@@ -56,8 +55,7 @@ public class LeetCodeHeapSamples
 		return arr;
         
     }
-	
-	
+		
 	public int[] getFinalState(int[] nums, int k, int multiplier) 
     {	
 		
@@ -260,8 +258,7 @@ public class LeetCodeHeapSamples
     	
     	return count;    	
     }
-    
-    
+        
     public int largestInteger(int num) 
     {
     	/*
@@ -1270,24 +1267,14 @@ public class LeetCodeHeapSamples
     
     public static List<String> topKFrequent(String[] words, int k) 
     {
-    	/*
+    	/*    	
 		  Tarih         : 21.11.2026
-<<<<<<< HEAD
 		  Durum         : Çözüldü. 
 		  Problem Adi   : 692. Top K Frequent Words
 		  Problem Link  : https://leetcode.com/problems/top-k-frequent-words/description/
 		  Algoritma     : maxHeap
 		  Diger         : 
-		*/    	    	
-=======
-		  Durum         : Çözüldü.
-		  Problem Adi   : 692. Top K Frequent Words
-		  Problem Link  : https://leetcode.com/problems/top-k-frequent-words/description/
-		  Algoritma     : MaxHeap.
-		  Diger         : 
-		*/
->>>>>>> branch 'main' of https://github.com/yucangit/leetcode_isyeri.git
-    	
+		*/    	    			     	
     	Map<String, Integer> mapFreq = new HashMap<>();
     	
     	for(String word:words) 
@@ -1295,17 +1282,13 @@ public class LeetCodeHeapSamples
     		mapFreq.put(word, mapFreq.getOrDefault(word, 0)+1);
     	}
     	
-<<<<<<< HEAD
-    	PriorityQueue<Object[]> maxHeap = new PriorityQueue<>((arr1,arr2) ->       //arr[], 0->word, 1->frequency
-=======
+
+
     	PriorityQueue<Object[]> maxHeap = new PriorityQueue<>((arr1,arr2) ->     //arr[0] -> Word, arr[1]->frequency
->>>>>>> branch 'main' of https://github.com/yucangit/leetcode_isyeri.git
     		{
-<<<<<<< HEAD
+
     			int comp = Integer.compare((int)arr2[1], (int)arr1[1]);            //frekansý büyük olana göre sýralanýr.
-=======
-    			int comp = Integer.compare((int)arr2[1], (int)arr1[1]);
->>>>>>> branch 'main' of https://github.com/yucangit/leetcode_isyeri.git
+
     			if(comp==0)
     				return ((String)arr1[0]).compareTo( (String)arr2[0]); 
     			return comp;
@@ -1328,13 +1311,7 @@ public class LeetCodeHeapSamples
     }
     
     public long maxSum(int[][] grid, int[] limits, int k) 
-    {
-<<<<<<< HEAD
-		return 0;
-        
-    }
-    
-=======
+    {		   
     	/*
 		  Tarih         : 23.11.2026
 		  Durum         : Çözüldü. 
@@ -1578,7 +1555,7 @@ public class LeetCodeHeapSamples
 		return ans;        
     }
         
->>>>>>> branch 'main' of https://github.com/yucangit/leetcode_isyeri.git
+
     class SmallestInfiniteSet 
     {
     	/*
@@ -1620,7 +1597,54 @@ public class LeetCodeHeapSamples
         }
     }
     
-
+    
+    
+    public int kthLargestValue(int[][] matrix, int k) 
+    {
+    	//Henüz çözülemedi.(27.11.2026)
+    	int rowCount  = matrix.length;
+    	int colCount  = matrix[0].length;
+    	
+    	int [][] xorMatrix = new int[rowCount][colCount];
+    	
+    	PriorityQueue<Integer> maxHeap = new PriorityQueue<Integer>((a,b)->b-a);   //convert to maxHeap
+    	
+    	int currXorVal = 0;
+    	
+    	for(int i=0; i<rowCount; i++) 
+    	{
+    		for(int j=0; j<colCount; j++) 
+    		{
+    			int prevRowVal = 0;
+    			int prevColVal = 0;
+    			if(i==0 && j==0) {}
+    			else if (i==0 && j>0) 
+    			{    				
+        			prevColVal = xorMatrix[i][j-1];
+    			}
+    			else if (i>0 && j==0) 
+    			{    				
+        			prevColVal = xorMatrix[i-1][0];
+    			}
+    			else if (i>0 && j>0) 
+    			{   
+    				prevRowVal = xorMatrix[i-1][j];
+        			prevColVal = xorMatrix[i][j-1];
+    			}    			
+    			
+    			currXorVal =  matrix[i][j] ^ prevRowVal ^ prevColVal;
+    			xorMatrix[i][j] = currXorVal;
+    			
+    			maxHeap.add(currXorVal);
+    		}
+    	}
+    	
+    	for(int i=0; i<k-1; i++)
+    		maxHeap.poll();
+    	
+    	return maxHeap.peek();
+    }
+    
     
     public static int[] rearrangeBarcodes(int[] barcodes) 
     {
@@ -1696,9 +1720,7 @@ public class LeetCodeHeapSamples
 			return number;
             
         }
-    }
-    
-    
+    }        
     
     public int smallestChair(int[][] times, int targetFriend) 
     {
@@ -1806,24 +1828,9 @@ public class LeetCodeHeapSamples
 		int [] y = {13,11,13,11};
 		int index = 1;		
 		int result = maxSumDistinctTriplet(x,y);
-<<<<<<< HEAD
 		System.out.println(result);
 		*/
-    }
-        
-	
-	public static void main(String []args) 
-	{					
-				
-		String[][] words = {{"i","love","leetcode","i","love","coding"}};
-		int []k = {2};
-		int index = 0;		
-		List<String> result = topKFrequent(words[index],k[index]);
-=======
->>>>>>> branch 'main' of https://github.com/yucangit/leetcode_isyeri.git
-		System.out.println(result);
-		*/
-    
+    	
     	/*
     	String []str = {"aaaaabbc","tndsewnllhrtwsvxenkscbivijfqnysamckzoyfnapuotmdexzkkrpmppttficzerdndssuveompqkemtbwbodrhwsfpbmkafpwyedpcowruntvymxtyyejqtajkcjakghtdwmuygecjncxzcxezgecrxonnszmqmecgvqqkdagvaaucewelchsmebikscciegzoiamovdojrmmwgbxeygibxxltemfgpogjkhobmhwquizuwvhfaiavsxhiknysdghcawcrphaykyashchyomklvghkyabxatmrkmrfsppfhgrwywtlxebgzmevefcqquvhvgounldxkdzndwybxhtycmlybhaaqvodntsvfhwcuhvuccwcsxelafyzushjhfyklvghpfvknprfouevsxmcuhiiiewcluehpmzrjzffnrptwbuhnyahrbzqvirvmffbxvrmynfcnupnukayjghpusewdwrbkhvjnveuiionefmnfxao"};
 		int index = 1;		
@@ -1869,23 +1876,36 @@ public class LeetCodeHeapSamples
 		smallestInfiniteSet.popSmallest(); // return 4, and remove it from the set.
 		smallestInfiniteSet.popSmallest(); // return 5, and remove it from the set.
 		*/
+    
+    	/*
+    	String[][] words = {{"i","love","leetcode","i","love","coding"}};
+		int []k = {2};
+		int index = 0;		
+		List<String> result = topKFrequent(words[index],k[index]);
+		System.out.println(result);
+		*/
     }
         
 	
 	public static void main(String []args) 
-	{		
-		
+	{					
+			
 		/*
-		int  [][] barcodes = {{1,1,1,2,2,2}, {1,1,2}};					
-		int index = 1;		
-		int[] result = rearrangeBarcodes(barcodes[index]);
-		System.out.println(Arrays.toString(result));
+		String[][] words = {{"i","love","leetcode","i","love","coding"}};
+		int []k = {2};
+		int index = 0;		
+		List<String> result = topKFrequent(words[index],k[index]);
+		System.out.println(result);
 		*/
-		
-		
-		
-		
-	}
+		System.out.println(5^0);   //5
+		System.out.println(5^2);   //7
+		System.out.println(7^1);   //6
+		System.out.println(6^6);   //0
+		    
+    	
+    }
+        
+	
 }
 
 
