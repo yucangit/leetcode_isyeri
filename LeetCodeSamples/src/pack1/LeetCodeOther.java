@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Map;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 
 
@@ -207,6 +208,96 @@ public class LeetCodeOther {
         return sum;
     }
     
+    public static String multiply(String num1, String num2) 
+    {    	
+    	//yapiliyor(04.12.2026)
+    	//link: https://leetcode.com/problems/multiply-strings/description/
+    	
+    	int size1 = num1.length();
+    	int size2 = num2.length();
+    	
+    	HashMap<Integer, String> map = new HashMap<>();
+    	
+    	String rightZeros = "";
+    	
+    	int digit1 = 0;
+    	int digit2 = 0;
+    	int carry = 0;
+    	
+    	String tempResult = "";
+    	
+    	ArrayList<String> tempResultArr = new ArrayList<>();
+    	
+    	for(int i=0;i<size2; i++) 
+    	{
+    		digit2 = num2.charAt(size2-i-1)-'0';
+    		
+    		tempResult= "";
+    		carry =0;
+    		
+    		if(map.containsKey(digit2)) 
+    		{
+    			tempResult= map.get(digit2);
+    		}
+    		else 
+    		{
+	    		for(int j=0;j<size1; j++) 
+	    		{
+	    			digit1 = num1.charAt(size1-j-1)-'0';    			
+	    			int digitProduct = (digit1*digit2+carry)%10;
+	    			tempResult = digitProduct + tempResult; 
+	    			carry = (digit1*digit2+carry)/10;
+	    		} 
+	    		if(carry>0)
+	    			tempResult = carry + tempResult;
+	    		
+	    		map.put(digit2, tempResult);
+    		}
+    		    		
+    		
+    		for(int j=0; j<i; j++)
+    			tempResult+="0";      //kaydirma islemi sona 0 eklenerek yapýlsýn.
+    		
+    		tempResultArr.add(tempResult);
+    		
+    		System.out.println( "tempResult("+ i +") = " + tempResult );    		
+    	}
+    	
+    	//ön tarafa 0 eklenmesi:
+    	int maxTempNumSize = tempResultArr.get(size2-1).length();
+    	
+    	
+    	for(int i=0; i<tempResultArr.size(); i++)
+    	{
+    		String s = tempResultArr.get(i);    		
+    		
+    		for(int j=0; j<maxTempNumSize-s.length();j++)
+    			s="0"+s;
+    		
+    		tempResultArr.set(i, s);
+    	}
+    	
+    	String globalProduct="";
+    	
+    	for(int i=0; i<maxTempNumSize;i++) 
+    	{
+    		int digitSum = 0;
+    		carry = 0;
+    		
+    		for(int j=0; j<size2; j++) 
+    		{
+    			int digit = tempResultArr.get(j).charAt(i)-'0';
+    			digitSum = digitSum + digit;
+    		}
+    		
+    		globalProduct = globalProduct + (digitSum + carry)%10;
+    	}
+    	
+    	return "asdf";
+    	
+        
+    }
+    
     public static void testCases() 
     {
     	/*
@@ -242,29 +333,15 @@ public class LeetCodeOther {
     	
     }
     
+    
+    
 	public static void main(String[] args) 
 	{								
 							
-		int [][] arr = { { 1,5,2,4,1,3,0} } ;
-		//int index =0; 
-		//int result = peakValleyDifference(arr[0]);
-		//System.out.println("Girdi :   " + Arrays.toString(arr[0]) + "\nCikti :  " + result );
+		String []num1 = {"873"};
+		String []num2 = {"56"};
 		
-		System.out.println(5^6);
-		System.out.println(10 & 12);
-		
-		List<Integer> nums = new ArrayList<>();
-		nums.add(5);
-		nums.add(1);
-		nums.add(6);
-		nums.add(2);
-		
-		Collections.sort(nums);
-		int size = nums.size();
-		
-		System.out.println(nums);
-		
-		List<Integer> list = new ArrayList<>();
+		multiply(num1[0], num2[0]);
 		
 		
 		

@@ -1595,9 +1595,7 @@ public class LeetCodeHeapSamples
         		minHeapRemovedAndAddedLater.add(num);   
         	}        	
         }
-    }
-    
-    
+    }      
     
     public int kthLargestValue(int[][] matrix, int k) 
     {
@@ -1643,8 +1641,82 @@ public class LeetCodeHeapSamples
     		maxHeap.poll();
     	
     	return maxHeap.peek();
+    }   
+
+    public static String longestDiverseString(int a, int b, int c) 
+    {    	
+    	/*
+		  Tarih         : 02.12.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 1405. Longest Happy String
+		  Problem Link  : https://leetcode.com/problems/longest-happy-string/description/
+		  Algoritma     : MaxHeap.
+		  Diger         : 
+		*/		
+    	
+    	PriorityQueue<Object[]> maxFreqHeap = new PriorityQueue<>( (arr1,arr2)->                  //arr[2] -> { character, freq } 
+	    	{
+	    		int comp = Integer.compare((int)arr2[1], (int)arr1[1]);
+	    		if(comp==0) return (char)arr1[0] - (char)arr2[0]; 
+	    		
+	    		return comp;    		
+	    	}
+    	);
+    	
+    	if(a>0)  maxFreqHeap.add(new Object[] {'a', a});
+    	if(b>0)  maxFreqHeap.add(new Object[] {'b', b});
+    	if(c>0)  maxFreqHeap.add(new Object[] {'c', c});
+    	
+    	StringBuilder sb = new StringBuilder();
+    	char prevCh1='d', prevCh2='e';               //a,b,c disinda herhangi iki farklý karakter olabilir.    	
+    	
+    	while (!maxFreqHeap.isEmpty()) 
+    	{
+			Object []firstObj =null;
+			
+			firstObj = maxFreqHeap.poll();			
+			
+			char ch  = (char)firstObj[0];
+			int freq = (int)firstObj[1];			
+			
+			if( !(prevCh1==prevCh2 && prevCh2==ch) )                //3 ayný karakter ardýþýk degilse 
+			{ 									
+				firstObj[1] = --freq;
+				sb.append(ch);
+				
+				if(freq>0)   
+					maxFreqHeap.add(firstObj);
+				
+				prevCh1 = prevCh2;
+				prevCh2 = ch;										
+				
+				//System.out.println(sb.toString());
+			}			
+			else if(!maxFreqHeap.isEmpty())												//ardýþýk 3. ayný karakter oluyor, ve baþka farklý bir karakter var. 
+			{                                                    
+				Object []secondObj = maxFreqHeap.poll();  
+				char ch2  = (char)secondObj[0];
+				int freq2 = (int)secondObj[1];
+				secondObj[1] = --freq2;						
+				
+				sb.append(ch2);
+				
+				if(freq2>0)   
+					maxFreqHeap.add(secondObj);															
+								
+				maxFreqHeap.add(firstObj);
+				//System.out.println(sb.toString());
+				
+				prevCh1 = prevCh2;
+				prevCh2 = ch2;
+			}
+			
+		}
+    	
+    	return sb.toString();
+    	
     }
-    
+       
     
     public static int[] rearrangeBarcodes(int[] barcodes) 
     {
@@ -1884,6 +1956,13 @@ public class LeetCodeHeapSamples
 		List<String> result = topKFrequent(words[index],k[index]);
 		System.out.println(result);
 		*/
+    	/*
+    	int []a = {1, 0, 5, 0};
+		int []b = {1, 0, 0, 0};
+		int []c = {7, 5, 7, 0};
+		int index = 2;
+		longestDiverseString(a[index], b[index], c[index]);
+		*/
     }
         
 	
@@ -1901,11 +1980,16 @@ public class LeetCodeHeapSamples
 		System.out.println(5^2);   //7
 		System.out.println(7^1);   //6
 		System.out.println(6^6);   //0
-		    
-    	
-    }
-        
-	
+		           
+		
+		int []a = {1, 0, 5, 0};
+		int []b = {1, 0, 0, 0};
+		int []c = {7, 5, 7, 0};
+		int index = 2;
+		longestDiverseString(a[index], b[index], c[index]);
+		
+	}
+
 }
 
 
