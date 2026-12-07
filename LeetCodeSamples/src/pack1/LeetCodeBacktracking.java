@@ -3,6 +3,7 @@ package pack1;
 import java.util.List;
 import java.util.Stack;
 import java.util.ArrayList;
+import java.util.HashSet;
 
 
 public class LeetCodeBacktracking {
@@ -57,6 +58,33 @@ public class LeetCodeBacktracking {
 		}
 		
 		return pathList;
+		
+    }
+	
+	public String findDifferentBinaryString(String[] nums) 
+	{
+		//henüz çözülmedi.
+		HashSet<String> set = new HashSet<>();
+		Stack<String> st = new Stack<>();
+		
+		for(String num:nums)
+			set.add(num);
+        
+		int length = nums[0].length();
+		String str = "";
+		
+		for(int i=0; i<length; i++) 
+		{
+			st.add("0");
+		}
+		
+		for(int n=0; n<17; n++) 
+		{
+			
+		}
+		
+		
+		return str;
 		
     }
 	

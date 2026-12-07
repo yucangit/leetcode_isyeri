@@ -4,6 +4,7 @@ import java.util.Queue;
 import java.util.Stack;
 import java.util.Vector;
 import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -215,6 +216,65 @@ class CustomTreeNode
 		this.node = node;
 		this.isProcessed = isProcessed;
 	}
+}
+
+class FreqStack {
+
+	/*
+	  Tarih         : 07.12.2026
+	  Durum         : Yapildi.  
+	  Problem Adi   : 895. Maximum Frequency Stack
+	  Problem Link  : https://leetcode.com/problems/maximum-frequency-stack/description
+	  Algoritma     : MaxHeap
+	  Diger         : 
+	*/
+	
+
+	int sira;
+	PriorityQueue<int[]> maxHeap;
+	HashMap<Integer,Integer> mapFreq;    //num, freq	
+	
+    public FreqStack() 
+    {
+    	sira =0;
+    	 //arr[3]  -> num, sira, freq
+    	maxHeap = new PriorityQueue<>((arr1, arr2) -> 
+			 {
+		 		int comp = Integer.compare(arr2[2], arr1[2]);              //convert to maxheap for frequency value
+		 		
+		 		if(comp==0)
+		 			return Integer.compare(arr2[1], arr1[1]);              //convert to maxheap for sira value
+		 		
+		 		return comp;
+			 }
+    	);
+    	
+    	mapFreq = new HashMap<>();    	
+    }
+    
+    public void push(int val) 
+    {
+    	sira++;
+    	int freq = mapFreq.getOrDefault(val, 0) + 1;    	
+    	mapFreq.put(val, freq);
+    	maxHeap.add(new int[] {val, sira, freq});    	
+    }
+    
+    public int pop() 
+    {    	
+    	int [] obj = maxHeap.poll();
+    	int val = obj[0];
+    	int newFreq = mapFreq.getOrDefault(val, 0) - 1;    	    	    	
+    	
+    	if(newFreq>0) 
+    	{
+    		mapFreq.put(val, newFreq);
+    	}
+    	else 
+    		mapFreq.remove(val);
+    	
+        return val;
+    }
 }
 
 public class LeetCodeStackSamples {
@@ -1897,10 +1957,71 @@ public class LeetCodeStackSamples {
     	
 		return st.size();    			
 	}
-    
+        
+    public static String resultingString(String s) 
+    {
+    	/*
+		  Tarih         : 07.12.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 3561. Resulting String After Adjacent Removals
+		  Problem Link  : https://leetcode.com/problems/resulting-string-after-adjacent-removals/description
+		  Algoritma     : Stack
+		  Diger         : 
+		*/		
+
+    	Stack<Character> st = new Stack<>();
+    	char ch = s.charAt(0);
+    	st.add(ch);
+    	
+    	int size = s.length();
+    	
+    	for(int i=1; i<size; i++) 
+    	{
+    		char ch2 = s.charAt(i);
+    	
+    		if(st.isEmpty()) 
+    		{ 
+    			st.add(ch2);
+    			continue;
+    		}
+    			    		
+    		ch = st.peek();
+    		
+    		if(Math.abs(ch2-ch)==1 || Math.abs(ch2-ch)==25) 
+    		{
+    			st.pop();
+    		}
+    		else
+    			st.add(ch2);
+    	}
+    	
+    	StringBuilder sb = new StringBuilder();
+    	
+    	while(!st.isEmpty()) 
+    	{
+    		ch = st.pop();
+    		sb.append(ch);
+    	}
+        
+    	return sb.reverse().toString();
+    }
     
     public void testCases() 
     {
+    	/*
+    	String []s = {"zadb","abc","abcb","abcz","aabz"};	
+    	int index=4;
+    	String result = resultingString(s[index]);
+    	System.out.println("Sonuc : " + result);   
+    	*/
+    	
+    	/*
+    	String []str = {"aabbab","aaaa","aaabb"};     //Sonuclar: {2,3,23,-1,-12,-3 } 	
+		int index=2;
+		int result = minLengthAfterRemovals(str[index]);
+		System.out.println(result);
+		*/   
+    	
     	/*
     	String []path = {"/home/","/home//foo/","/home/user/Documents/../Pictures","/../", "/.../a/../b/c/../d/./", "/../../../../../a","/abc/...","/../..ga/b/.f..d/..../e.baaeeh./.a"};    	
     	int index=7	;
@@ -2226,11 +2347,12 @@ public class LeetCodeStackSamples {
     	System.out.println(path[index] + " : " +  result);    	    
     	*/
     	
-    	String []str = {"aabbab","aaaa","aaabb"};     //Sonuclar: {2,3,23,-1,-12,-3 } 	
-
-		int index=2;
-		int result = minLengthAfterRemovals(str[index]);
-		System.out.println(result);   
+    	//System.out.println('a'-'z');
+    	
+    	String []s = {"zadb","abc","abcb","abcz","aabz"};	
+    	int index=4;
+    	String result = resultingString(s[index]);
+    	System.out.println("Sonuc : " + result);   
 
 	}
 
