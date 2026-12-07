@@ -1354,8 +1354,7 @@ public class LeetCodeHeapSamples
     	return sum;
     	
     }
-    
-   
+       
     public int[] findDiagonalOrder(List<List<Integer>> nums) 
     {
     	/*
@@ -1555,7 +1554,6 @@ public class LeetCodeHeapSamples
 		return ans;        
     }
         
-
     class SmallestInfiniteSet 
     {
     	/*
@@ -1596,53 +1594,7 @@ public class LeetCodeHeapSamples
         	}        	
         }
     }      
-    
-    public int kthLargestValue(int[][] matrix, int k) 
-    {
-    	//Henüz çözülemedi.(27.11.2026)
-    	int rowCount  = matrix.length;
-    	int colCount  = matrix[0].length;
-    	
-    	int [][] xorMatrix = new int[rowCount][colCount];
-    	
-    	PriorityQueue<Integer> maxHeap = new PriorityQueue<Integer>((a,b)->b-a);   //convert to maxHeap
-    	
-    	int currXorVal = 0;
-    	
-    	for(int i=0; i<rowCount; i++) 
-    	{
-    		for(int j=0; j<colCount; j++) 
-    		{
-    			int prevRowVal = 0;
-    			int prevColVal = 0;
-    			if(i==0 && j==0) {}
-    			else if (i==0 && j>0) 
-    			{    				
-        			prevColVal = xorMatrix[i][j-1];
-    			}
-    			else if (i>0 && j==0) 
-    			{    				
-        			prevColVal = xorMatrix[i-1][0];
-    			}
-    			else if (i>0 && j>0) 
-    			{   
-    				prevRowVal = xorMatrix[i-1][j];
-        			prevColVal = xorMatrix[i][j-1];
-    			}    			
-    			
-    			currXorVal =  matrix[i][j] ^ prevRowVal ^ prevColVal;
-    			xorMatrix[i][j] = currXorVal;
-    			
-    			maxHeap.add(currXorVal);
-    		}
-    	}
-    	
-    	for(int i=0; i<k-1; i++)
-    		maxHeap.poll();
-    	
-    	return maxHeap.peek();
-    }   
-
+              
     public static String longestDiverseString(int a, int b, int c) 
     {    	
     	/*
@@ -1716,7 +1668,52 @@ public class LeetCodeHeapSamples
     	return sb.toString();
     	
     }
-       
+        
+    public int kthLargestValue(int[][] matrix, int k) 
+    {
+    	//Henüz çözülemedi.(27.11.2026)
+    	int rowCount  = matrix.length;
+    	int colCount  = matrix[0].length;
+    	
+    	int [][] xorMatrix = new int[rowCount][colCount];
+    	
+    	PriorityQueue<Integer> maxHeap = new PriorityQueue<Integer>((a,b)->b-a);   //convert to maxHeap
+    	
+    	int currXorVal = 0;
+    	
+    	for(int i=0; i<rowCount; i++) 
+    	{
+    		for(int j=0; j<colCount; j++) 
+    		{
+    			int prevRowVal = 0;
+    			int prevColVal = 0;
+    			if(i==0 && j==0) {}
+    			else if (i==0 && j>0) 
+    			{    				
+        			prevColVal = xorMatrix[i][j-1];
+    			}
+    			else if (i>0 && j==0) 
+    			{    				
+        			prevColVal = xorMatrix[i-1][0];
+    			}
+    			else if (i>0 && j>0) 
+    			{   
+    				prevRowVal = xorMatrix[i-1][j];
+        			prevColVal = xorMatrix[i][j-1];
+    			}    			
+    			
+    			currXorVal =  matrix[i][j] ^ prevRowVal ^ prevColVal;
+    			xorMatrix[i][j] = currXorVal;
+    			
+    			maxHeap.add(currXorVal);
+    		}
+    	}
+    	
+    	for(int i=0; i<k-1; i++)
+    		maxHeap.poll();
+    	
+    	return maxHeap.peek();
+    }   
     
     public static int[] rearrangeBarcodes(int[] barcodes) 
     {
@@ -1772,6 +1769,7 @@ public class LeetCodeHeapSamples
     
     class NumberContainers 
     {
+    	//henüz çözülmedi sanýrým.(07.12.2026)
     	
     	HashMap<Integer, Integer> mapIdxNumber;    //index, number
     	HashMap<Integer,PriorityQueue<Integer>> mapNumberIdxHeap;
@@ -1796,6 +1794,7 @@ public class LeetCodeHeapSamples
     
     public int smallestChair(int[][] times, int targetFriend) 
     {
+    	//henüz çözülemedi(07.12.2026)
     	int minSeatPointer = 0;
     	PriorityQueue<Integer> minSeatHeap = new PriorityQueue<>();    //minHeap
 		

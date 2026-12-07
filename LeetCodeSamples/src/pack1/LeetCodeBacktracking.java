@@ -60,6 +60,19 @@ public class LeetCodeBacktracking {
 		
     }
 	
+	public void testCases() 
+	{
+		/*
+		int [][][]graph = {
+				{{1,2},{3},{3},{}},
+				{{4,3,1},{3,2,4},{3},{4},{}}
+			  };
+
+		List<List<Integer>> a = allPathsSourceTarget(graph[1]);
+		System.out.println(a);
+		*/
+	}
+	
 	public static void main(String[] args) 
 	{
 		int [][][]graph = {
