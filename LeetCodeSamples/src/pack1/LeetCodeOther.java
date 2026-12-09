@@ -210,20 +210,32 @@ public class LeetCodeOther {
     
     public static String multiply(String num1, String num2) 
     {    	
-    	//yapiliyor(04.12.2026)
-    	//link: https://leetcode.com/problems/multiply-strings/description/
+    	//Yapiliyor(04.12.2026)
+    	
+    	/*
+		  Tarih         : 09.12.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 43. Multiply Strings
+		  Problem Link  : link: https://leetcode.com/problems/multiply-strings/description/ 
+		  Algoritma     : 
+		  Diger         : 
+		*/	
+    	    	    	    	    	
+    	num1 = num1.replaceAll("^0+", "");
+    	num2 = num2.replaceAll("^0+", "");
     	
     	int size1 = num1.length();
     	int size2 = num2.length();
     	
-    	HashMap<Integer, String> map = new HashMap<>();
+    	if( size1==0 || size2==0) return "0";
     	
-    	String rightZeros = "";
+    	HashMap<Integer, String> map = new HashMap<>();    	
     	
     	int digit1 = 0;
     	int digit2 = 0;
     	int carry = 0;
     	
+    	//ara çarpimlarin yapilmasi
     	String tempResult = "";
     	
     	ArrayList<String> tempResultArr = new ArrayList<>();
@@ -256,13 +268,14 @@ public class LeetCodeOther {
     		    		
     		
     		for(int j=0; j<i; j++)
-    			tempResult+="0";      //kaydirma islemi sona 0 eklenerek yapýlsýn.
+    			tempResult += "0";      //kaydirma islemi sona 0 eklenerek yapýlsýn.
     		
     		tempResultArr.add(tempResult);
     		
     		System.out.println( "tempResult("+ i +") = " + tempResult );    		
     	}
     	
+    	//Ara çarpýmlarýn toplanmasý
     	//ön tarafa 0 eklenmesi:
     	int maxTempNumSize = tempResultArr.get(size2-1).length();
     	
@@ -271,31 +284,35 @@ public class LeetCodeOther {
     	{
     		String s = tempResultArr.get(i);    		
     		
-    		for(int j=0; j<maxTempNumSize-s.length();j++)
+    		int leftZeroCount = maxTempNumSize-s.length();
+    		
+    		for(int j=0; j<leftZeroCount;j++)
     			s="0"+s;
     		
     		tempResultArr.set(i, s);
     	}
     	
     	String globalProduct="";
+    	carry = 0;
     	
     	for(int i=0; i<maxTempNumSize;i++) 
     	{
-    		int digitSum = 0;
-    		carry = 0;
+    		int digitSum = 0;    		
     		
     		for(int j=0; j<size2; j++) 
     		{
-    			int digit = tempResultArr.get(j).charAt(i)-'0';
+    			int digit = tempResultArr.get(j).charAt(maxTempNumSize-i-1)-'0';
     			digitSum = digitSum + digit;
     		}
     		
-    		globalProduct = globalProduct + (digitSum + carry)%10;
+    		globalProduct = (digitSum + carry)%10 + globalProduct ;
+    		carry = (digitSum + carry)/10;
     	}
     	
-    	return "asdf";
+    	if(carry>0)
+    		globalProduct = carry + globalProduct;
     	
-        
+    	return globalProduct;    	        
     }
     
     public static void testCases() 
@@ -338,10 +355,15 @@ public class LeetCodeOther {
 	public static void main(String[] args) 
 	{								
 							
-		String []num1 = {"873"};
-		String []num2 = {"56"};
+		String []num1 = {"873","2", "123", "523", "56", "1234","1234","001", "140"};
+		String []num2 = {"56", "3", "456", "456", "879", "0",  "01",  "12",  "721"};
+		int index = 8;
 		
-		multiply(num1[0], num2[0]);
+		String result = multiply(num1[index], num2[index]);
+		System.out.println("String Çarpim Sonucu : " + result);
+		
+		
+		//System.out.println("10004040".replaceAll("^0+", ""));
 		
 		
 		
