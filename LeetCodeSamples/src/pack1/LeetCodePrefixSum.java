@@ -27,8 +27,7 @@ public class LeetCodePrefixSum {
 			}					
 		}				
 	}
-	
-	
+		
 	public static int[] leftRightDifference(int[] nums) {
         int size = nums.length;
         int [] leftSum  = new int[size];
@@ -116,7 +115,8 @@ public class LeetCodePrefixSum {
         return null;
     }
     
-    public static boolean isCovered(int[][] ranges, int left, int right) {
+    public static boolean isCovered(int[][] ranges, int left, int right) 
+    {
         boolean result=false;
 
         for(int val=left; val<=right; val++)
@@ -132,9 +132,7 @@ public class LeetCodePrefixSum {
 
         return result;
     }
-    
-    
-         
+                 
     public static int numberOfPoints(List<List<Integer>> nums) 
     {
     	int []arr = new int[102];
@@ -155,8 +153,7 @@ public class LeetCodePrefixSum {
 
         return onLine;
     }
-
-  
+ 
     public static int minimumSumSubarray(List<Integer> nums, int l, int r) {
     	
     	/*
@@ -260,8 +257,7 @@ public class LeetCodePrefixSum {
     	
 		return result;       
     }
-    
-    
+        
     public static int minimumAverageDifference(int[] nums) 
     {
     	/*
@@ -302,6 +298,58 @@ public class LeetCodePrefixSum {
     	return minAvgIndex;
     }
     
+    public static int firstStableIndex(int[] nums, int k) 
+    {
+    	/*
+		  Tarih         : 10.12.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 3903. Smallest Stable Index I
+		  Problem Link  : https://leetcode.com/problems/smallest-stable-index-i/ 
+		  Algoritma     : prefixMax ve suffixMin
+		  Diger         : 
+		*/		
+    	
+    	int size = nums.length;    	    	    
+    	
+    	//prefixMax
+    	int []preMax = new int[size];
+    	preMax[0] = nums[0];
+    	int max = nums[0];
+    	
+    	for(int i=1; i<size; i++) 
+    	{
+    		max = Math.max(max, nums[i]);
+    		preMax[i] = max;
+    	}
+    	
+    	//suffixMin
+    	int []suffixMin = new int[size];
+    	suffixMin[size-1] = nums[size-1];
+    	int min = nums[size-1];
+    	
+    	for(int i=size-2; i>=0; i--) 
+    	{
+    		min = Math.min(min, nums[i]);
+    		suffixMin[i] = min;
+    	}
+    	
+    	//find Smallest Stable Index
+    	int idx = -1;
+    	
+    	for(int i=0; i<size; i++) 
+    	{
+    		int insScore = preMax[i] - suffixMin[i];      //instability score
+    		if(insScore<=k) 
+    		{
+    			idx = i;
+    			break;
+    		}
+    	}
+    	
+    	return idx;    	
+    }
+    
+    //Asagýdakiler yapilamayan-tamamlanayan fonsksiyonlardýr.
     public static int maxSum(int[][] grid) 
     {
     	//yapilmadi(09.12.2026)
@@ -422,10 +470,17 @@ public class LeetCodePrefixSum {
     
 	public static void main(String[] args) {								
 	
+		/*
 		int[][] grid = {{6,2,1,3},{4,2,1,5},{9,2,8,7},{4,1,2,9} };
 		int result =  maxSum(grid);
 		System.out.println(result);
+		*/
 		
+		int [] nums = {5,0,1,4};
+		int k = 3;
+		
+		int result =  firstStableIndex(nums, k);
+		System.out.println(result);
 
 	}
 
