@@ -349,8 +349,8 @@ public class LeetCodePrefixSum {
     	return idx;    	
     }
 
-    public static int[] getMaximumXor(int[] nums, int maximumBit) 
-    {    	    	
+    public static int[] getMaximumXor(int[] nums, int maximumBit)
+    {
     	/*
 		  Tarih         : 11.12.2026
 		  Durum         : Çözüldü. 
@@ -390,7 +390,44 @@ public class LeetCodePrefixSum {
     	
 		return result;    	
     }        
-    
+        
+    public static long maximumTripletValue(int[] nums) 
+    {
+    	/*
+		  Tarih         : 11.12.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 2873. Maximum Value of an Ordered Triplet I
+		  Problem Link  : https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-i/description/
+		  Algoritma     : PrefixMax, SuffixMax
+		  Diger         : 
+		*/	
+    	
+    	int size = nums.length;
+    	int [] leftMax = new int[size];
+    	int [] rightMax = new int[size];
+    	
+    	//step1 : compute leftMax and rightMax arrays 
+    	leftMax[0] = nums[0];
+    	rightMax[size-1] = nums[size-1];
+    	
+    	for(int i=1, k=size-2; i<size; i++, k--) 
+    	{
+    		leftMax[i] = Math.max(leftMax[i-1], nums[i]);;
+    		rightMax[k] = Math.max(rightMax[k+1], nums[k]);;
+    	}
+    	    	    
+    	//step2 : compute global Max
+    	long maxExp = 0;
+    	
+    	for(int j=1; j<size-1; j++) 
+    	{
+    		long exp = (long)(leftMax[j-1]-nums[j])*rightMax[j+1];
+    		maxExp = Math.max(maxExp, exp);
+    	}
+    	
+    	return maxExp;
+    }
+           
     //Asagýdaki soru yapilamadi.
     public static int maxSum(int[][] grid) 
     {
@@ -434,6 +471,12 @@ public class LeetCodePrefixSum {
 		System.out.println(Arrays.toString(arr));
 		*/
     	
+    	/*
+    	int [] nums = {0,1,1,3};
+		int maximumBit = 2;
+		int[] arr = getMaximumXor(nums, maximumBit);		
+		System.out.println(Arrays.toString(arr));
+		*/    	
     	
     	/*
     	int [] nums = {5,0,1,4};
@@ -540,11 +583,14 @@ public class LeetCodePrefixSum {
 		//int bitSayisi = (int) Math.ceil( Math.log10(n)/Math.log10(2) );
 		//System.out.println(bitSayisi);
 		
-		int [] nums = {0,1,1,3};
-		int maximumBit = 2;
-		int[] arr = getMaximumXor(nums, maximumBit);
+		int [][] nums = {{12,6,1,2,7},{1000000,1,1000000}};
+		int index = 1;
+		long result = maximumTripletValue(nums[1]);
 		
-		System.out.println(Arrays.toString(arr));
+		System.out.println(result);
+		
+		long a = 999999000000L;
+				
 
 	}
 
