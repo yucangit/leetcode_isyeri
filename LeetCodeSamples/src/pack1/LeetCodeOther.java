@@ -315,8 +315,44 @@ public class LeetCodeOther {
     	return globalProduct;    	        
     }
     
+    public static int[] arrayChange(int[] nums, int[][] operations) 
+    {
+    	/*
+		  Tarih         : 11.12.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 2295. Replace Elements in an Array
+		  Problem Link  : https://leetcode.com/problems/replace-elements-in-an-array/description/
+		  Algoritma     : 
+		  Diger         : 
+		*/		
+    	
+        Map<Integer, Integer> map = new HashMap<>();        
+        
+        for(int i=0; i<nums.length; i++)
+            map.put(nums[i], i);
+
+        for(int[] ope : operations)
+        {
+        	int idx = map.get(ope[0]);
+        	nums[idx] = ope[1];
+        	
+            map.remove(ope[0]);
+            map.put(ope[1], idx);
+        }    
+
+        return nums; 
+    }
+    
     public static void testCases() 
     {
+    	/*
+    	String []num1 = {"873","2", "123", "523", "56", "1234","1234","001", "140"};
+		String []num2 = {"56", "3", "456", "456", "879", "0",  "01",  "12",  "721"};
+		int index = 8;		
+		String result = multiply(num1[index], num2[index]);
+		System.out.println("String Çarpim Sonucu : " + result);
+		*/
+    	
     	/*
     	 int [] arr = { 122, 101 } ;
 		 int index =0; 
@@ -346,26 +382,19 @@ public class LeetCodeOther {
 		*/
     	
     	//System.out.println(sumOfMultiples(15) );    	    	
-    	
-    	
+    	    	
     }
-    
-    
-    
+            
 	public static void main(String[] args) 
-	{								
-							
-		String []num1 = {"873","2", "123", "523", "56", "1234","1234","001", "140"};
-		String []num2 = {"56", "3", "456", "456", "879", "0",  "01",  "12",  "721"};
-		int index = 8;
-		
-		String result = multiply(num1[index], num2[index]);
-		System.out.println("String Çarpim Sonucu : " + result);
-		
-		
+	{														
 		//System.out.println("10004040".replaceAll("^0+", ""));
 		
+		int []nums = {1,2};
+		int [][] operations = {{1,3},{2,1},{3,2}};
 		
+		int [] result = arrayChange(nums, operations);
+		
+		System.out.println(Arrays.toString(result));
 		
 	}
 
