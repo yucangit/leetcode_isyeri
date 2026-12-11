@@ -350,46 +350,45 @@ public class LeetCodePrefixSum {
     }
 
     public static int[] getMaximumXor(int[] nums, int maximumBit) 
-    {
+    {    	    	
+    	/*
+		  Tarih         : 11.12.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 1829. Maximum XOR for Each Query
+		  Problem Link  : https://leetcode.com/problems/maximum-xor-for-each-query/description/
+		  Algoritma     : 
+		  Diger         : 
+		*/	
     	
-    	//Yapilamadi(10.12.2026)
-    	int size = nums.length;
-    	int [] preXor = new int[size];
-    	
-    	preXor[size-1] = nums[size-1];
+    	int size = nums.length;    	
+    	    	
     	int maxValOfK = (int) (Math.pow(2, maximumBit)-1);
     	
-    	int [] result = new int[0]; 
+    	int [] result = new int[size]; 
     	
-    	for(int i=1; i<size-1; i++) 
+    	//Önce sadece dizi elemanlarýný içeren Xor iþlemi yapilsin
+    	int [] preXor = new int[size];
+    	preXor[size-1] = nums[0];
+    	
+    	for(int i=size-2; i>=0; i--) 
     	{
-    		preXor[i] = preXor[i-1] ^ nums[i];    //Xor iþlemi
+    		preXor[i] = preXor[i+1] ^ nums[size-i-1];    //Xor iþlemi
     	}
     	
+    	//sonuç dizisi olusturulur.
     	for(int i=0; i<size; i++) 
     	{    	    		
     		int val = preXor[i];
-    		
-    		int bitSayisi = 0;
-    		
-    		double bitSayisiDouble = (val>0) ? Math.log10(val)/Math.log10(2) : 0;
-    		
-    		if(bitSayisiDouble==Math.ceil(bitSayisiDouble))  
-    			bitSayisi = (int)bitSayisiDouble + 1;
-    		else
-    			bitSayisi = (int) Math.ceil(bitSayisiDouble);
-    		
-    		int k = (int)(Math.pow(2, bitSayisi)-1) ^ val   & maxValOfK;
+    		    		
+    		int k = val ^ maxValOfK;
     		
     		result[i] = k;    		
     		
-    		//System.out.println("bitSayisiDouble : " + bitSayisiDouble + ",  bitSayisiInt : " + bitSayisi + ",   k : " + k);
-    		
-    		System.out.printf("sayi : %-5d   %-35s   %-10s   %-10s\n", preXor[i],  "bitSayisiDouble : " + bitSayisiDouble, "  bitSayisiInt : " + bitSayisi , "k : " + k);
+    		//System.out.println("bitSayisiDouble : " + bitSayisiDouble + ",  bitSayisiInt : " + bitSayisi + ",   k : " + k);    		
+    		//System.out.printf("sayi : %-5d   %-35s   %-10s   %-10s\n", preXor[i],  "bitSayisiDouble : " + bitSayisiDouble, "  bitSayisiInt : " + bitSayisi , "k : " + k);
     	}
     	
-		return result;
-    	
+		return result;    	
     }        
     
     //Asagýdaki soru yapilamadi.
@@ -428,6 +427,14 @@ public class LeetCodePrefixSum {
     
     public static void test() 
     {
+    	/*
+    	int [] nums = {0,1,1,3};
+		int maximumBit = 2;
+		int[] arr = getMaximumXor(nums, maximumBit);		
+		System.out.println(Arrays.toString(arr));
+		*/
+    	
+    	
     	/*
     	int [] nums = {5,0,1,4};
 		int k = 3;		
@@ -535,7 +542,9 @@ public class LeetCodePrefixSum {
 		
 		int [] nums = {0,1,1,3};
 		int maximumBit = 2;
-		getMaximumXor(nums, maximumBit);
+		int[] arr = getMaximumXor(nums, maximumBit);
+		
+		System.out.println(Arrays.toString(arr));
 
 	}
 
