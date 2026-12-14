@@ -348,8 +348,8 @@ public class LeetCodeOther {
 		/*
 		  Tarih         : 14.12.2026
 		  Durum         : Çözüldü. 
-		  Problem Adi   : 1464. Maximum Product of Two Elements in an Array
-		  Problem Link  : https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array/description/ 
+		  Problem Adi   : 3732. Maximum Product of Three Elements After One Replacement
+		  Problem Link  : https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/description/ 
 		  Algoritma     : 
 		  Diger         : 
 		*/		
