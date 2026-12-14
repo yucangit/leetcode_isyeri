@@ -343,8 +343,34 @@ public class LeetCodeOther {
         return nums; 
     }
     
+    public static long maxProduct(int[] nums) 
+    {  	
+		/*
+		  Tarih         : 14.12.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 1464. Maximum Product of Two Elements in an Array
+		  Problem Link  : https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array/description/ 
+		  Algoritma     : 
+		  Diger         : 
+		*/		
+	
+		int[] sorted = Arrays.stream(nums).boxed().sorted((a,b)->Math.abs(b)-Math.abs(a)).mapToInt(Integer::intValue).toArray() ;
+    		    	
+    	return  (long)Math.abs(sorted[0])*Math.abs(sorted[1])*(long)Math.pow(10,5);
+    }
+    	
+
+    
+    
     public static void testCases() 
     {
+    	/*
+    	int []nums = {1,2};
+		int [][] operations = {{1,3},{2,1},{3,2}};		
+		int [] result = arrayChange(nums, operations);		
+		System.out.println(Arrays.toString(result));
+		*/
+    	
     	/*
     	String []num1 = {"873","2", "123", "523", "56", "1234","1234","001", "140"};
 		String []num2 = {"56", "3", "456", "456", "879", "0",  "01",  "12",  "721"};
@@ -389,12 +415,11 @@ public class LeetCodeOther {
 	{														
 		//System.out.println("10004040".replaceAll("^0+", ""));
 		
-		int []nums = {1,2};
-		int [][] operations = {{1,3},{2,1},{3,2}};
+		int []nums = {-5,7,0};		
 		
-		int [] result = arrayChange(nums, operations);
+		long result = maxProduct(nums);
 		
-		System.out.println(Arrays.toString(result));
+		System.out.println(result);
 		
 	}
 
