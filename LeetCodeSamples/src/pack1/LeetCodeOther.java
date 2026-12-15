@@ -358,10 +358,7 @@ public class LeetCodeOther {
     		    	
     	return  (long)Math.abs(sorted[0])*Math.abs(sorted[1])*(long)Math.pow(10,5);
     }
-    	
-
-    
-    
+   
     public static void testCases() 
     {
     	/*
