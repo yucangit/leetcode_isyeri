@@ -1,9 +1,5 @@
 package pack1;
 
-import java.util.Arrays;
-
-import javax.xml.xpath.XPathFunctionResolver;
-
 import java.util.*;
 
 public class LeetCodePrefixSum {
@@ -427,7 +423,58 @@ public class LeetCodePrefixSum {
     	
     	return maxExp;
     }
-           
+      
+    public static int minimumSum(int[] nums) 
+    {
+    	/*
+		  Tarih         : 15.12.2026
+		  Durum         : Çözüldü.  
+		  Problem Adi   : 2908. Minimum Sum of Mountain Triplets I
+		  Problem Link  : https://leetcode.com/problems/minimum-sum-of-mountain-triplets-i/description/
+		  Algoritma     : PrefixMin, SuffixMin
+		  Diger         : 
+		*/		
+    	
+    	int size = nums.length;    	
+    	
+    	//Step1 calculate prefixMin of heights until index i-1
+    	int []preMin = new int[size];    	
+    	preMin[0] = nums[0];
+    	
+    	for(int i=1; i<size;i++) 
+    	{
+    		preMin[i] = Math.min(preMin[i-1], nums[i-1]);
+    	}
+    	
+    	//Step2 calculate suffixMin of heights until index i+1
+    	int []sufMin = new int[size];
+    	sufMin[size-1] = nums[size-1];
+    	
+    	for(int i=size-2; i>=0; i--) 
+    	{
+    		sufMin[i] = Math.min(sufMin[i+1], nums[i+1]);
+    	}
+    	
+    	//Step3 calculate min of height of mountain
+    	boolean isExists = false;
+    	int minMountHeight = Integer.MAX_VALUE;
+    			
+    	for(int i=1; i<size-1; i++) 
+    	{
+    		if(nums[i]>preMin[i] && nums[i]>sufMin[i]) 
+    		{
+    			isExists = true;
+    			int currHeight = preMin[i] + nums[i] + sufMin[i];
+    			minMountHeight = Math.min(minMountHeight, currHeight);
+    		}
+    	}
+    	
+    	return isExists==false ? -1 : minMountHeight ;
+    	
+    }
+
+    
+    
     //Asagýdaki soru yapilamadi.
     public static int maxSum(int[][] grid) 
     {
@@ -464,6 +511,20 @@ public class LeetCodePrefixSum {
     
     public static void test() 
     {
+    	/*
+    	int [][] nums = {{8,6,1,5,3}};
+		int index = 0;
+		long result = minimumSum(nums[0]);		
+		System.out.println(result);		
+		*/
+    	
+    	/*
+    	int [][] nums = {{12,6,1,2,7},{1000000,1,1000000}};
+		int index = 1;
+		long result = maximumTripletValue(nums[1]);		
+		System.out.println(result);
+		*/
+    	
     	/*
     	int [] nums = {0,1,1,3};
 		int maximumBit = 2;
@@ -583,14 +644,12 @@ public class LeetCodePrefixSum {
 		//int bitSayisi = (int) Math.ceil( Math.log10(n)/Math.log10(2) );
 		//System.out.println(bitSayisi);
 		
-		int [][] nums = {{12,6,1,2,7},{1000000,1,1000000}};
-		int index = 1;
-		long result = maximumTripletValue(nums[1]);
+		int [][] nums = {{-1,0,1,2,-1,-4}};
+		int index = 0;
+		//List<List<Integer>> result = threeSum(nums[index]);
 		
-		System.out.println(result);
+		//System.out.println(result);						
 		
-		long a = 999999000000L;
-				
 
 	}
 
