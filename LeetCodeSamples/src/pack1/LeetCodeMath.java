@@ -2,6 +2,7 @@ package pack1;
 
 import java.util.Map;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Set;
@@ -80,8 +81,10 @@ public class LeetCodeMath {
 		return count;
     }
 	
-	public static List<List<Integer>> threeSum(int[] nums) 
+	public static List<List<Integer>> threeSum1(int[] nums) 
     {
+		//"Time limit Exceed(TLE)" hatasý oluþuyor.
+		//optimize edilmiþ durum için "threeSum2" fonksiyonu incelenebilir.
     	int size = nums.length;
     	
     	List<List<Integer>> result = new ArrayList<>();
@@ -90,13 +93,15 @@ public class LeetCodeMath {
     	Set<String> setTriplets = new HashSet<>();
     	
     	for(int i=0; i<size; i++)
-    		mapNums.put(nums[i], i);    	
+    		mapNums.put(nums[i], i); 
     	
-    	for(int i=0; i<size; i++) 
+    	if(mapNums.size()<3) return result;
+    	
+    	for(int i=0; i<size-2; i++) 
     	{
     		int a= nums[i];
     		
-    		for(int j = i+1; j<size; j++) 
+    		for(int j = i+1; j<size-1; j++) 
     		{
     			int b = nums[j];
     			int c = 0-a-b;
@@ -121,17 +126,83 @@ public class LeetCodeMath {
     	return result;
     }
 	
-	public static void testCases() {}
+	public static List<List<Integer>> threeSum2(int[] nums) 
+    {	
+		/*
+		  Tarih         : 16.12.2026
+		  Durum         : Çözüldü. (Yorumlardan-Çözümlerden yardým alýndý.)
+		  Problem Adi   : 15. 3Sum
+		  Problem Link  : https://leetcode.com/problems/3sum/description/
+		  Algoritma     : 
+		  Diger         : 
+		*/	
+		
+    	int size = nums.length;
+    	
+    	List<List<Integer>> result = new ArrayList<>();
+    	
+    	Arrays.sort(nums);
+    	    	    	
+    	for(int i=0; i<size-2; i++) 
+    	{
+    		if(i>0 && nums[i]==nums[i-1]) continue;
+    		
+    		int a = nums[i];
+    		
+    		int left = i+1;
+    		int right = size-1;
+    		
+    		while(left<right && nums[left]== nums[left+1])   
+    			left++;
+    		while(left<right && nums[right-1]== nums[right]) 
+    			right--;
+    		
+    		while(left<right) 
+    		{
+    			int b = nums[left];
+    			int c = nums[right];
+
+				int sum = a + b + c;
+				
+    			if(sum==0) 
+    			{
+    				System.out.println("i=" + i + ",   j=" + left + ",  k="+right);
+    				
+    				result.add(List.of(a,b,c));
+    				left++;
+    				right--;
+    				
+    				while(left<right && nums[left-1]==nums[left])   left++;    				
+    				while(left<right && nums[right]==nums[right+1]) right--;    				
+    			}
+    			else if(sum<0) left++;
+    			else if(sum>0) right--;
+    		}    		
+    	}
+    	
+    	return result;
+    }
+	
+	public static void testCases() 
+	{
+		/*
+		int [][] nums = {{-1,0,1,2,-1,-4}};
+		int index = 0;
+		List<List<Integer>> result = threeSum2(nums[index]);		
+		System.out.println(result);	
+		*/
+		
+		//System.out.println("taban(2) : " + convertToBase(8, 2));
+		//System.out.println("taban(3) : " + convertToBase(9, 3));
+		
+	}
 	 
 	public static void main(String[] args) {
-		
-		
-		System.out.println("taban(2) : " + convertToBase(8, 2));
-		System.out.println("taban(3) : " + convertToBase(9, 3));
+			
 		
 		int [][] nums = {{-1,0,1,2,-1,-4}};
 		int index = 0;
-		List<List<Integer>> result = threeSum(nums[index]);
+		List<List<Integer>> result = threeSum2(nums[index]);
 		
 		System.out.println(result);			
 
