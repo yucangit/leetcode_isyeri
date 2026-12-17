@@ -183,8 +183,56 @@ public class LeetCodeMath {
     	return result;
     }
 	
+	public static int threeSumClosest(int[] nums, int target) 
+	{	
+		//yapilmaya calisiliyor(17.12.2026)
+		int size = nums.length;
+		int closestSum = Integer.MAX_VALUE;		
+		int diff = Integer.MAX_VALUE;
+		
+		Arrays.sort(nums);		
+		
+		for(int i=0; i<size-2 && diff!=0; i++) 
+		{
+			if(i>0 && nums[i-1]==nums[i])  continue;
+									
+			int left = i+1;
+			int right = size-1;
+			
+			while( left<right && nums[left]==nums[left+1] )     left++;
+			while( left<right && nums[right-1] ==nums[right] )  right--;
+			
+			int a = nums[i];
+			
+			while(left<right) 
+			{
+				int b = nums[left];
+				int c = nums[right];					
+				
+				int sum = a + b + c;
+				diff = Math.abs(sum - target); 
+				
+				if(diff==0) 				
+					break;								
+				else if( diff < closestSum )   closestSum = sum;
+				
+				if(sum<target)      left++;
+				else if(sum>target) right--;
+			}
+		}
+		
+		return closestSum;
+    }
+		
 	public static void testCases() 
 	{
+		/*
+		int [][] nums = {{-1,0,1,2,-1,-4}};
+		int index = 0;
+		List<List<Integer>> result = threeSum2(nums[index]);		
+		System.out.println(result);		
+		*/
+		
 		/*
 		int [][] nums = {{-1,0,1,2,-1,-4}};
 		int index = 0;
@@ -200,11 +248,12 @@ public class LeetCodeMath {
 	public static void main(String[] args) {
 			
 		
-		int [][] nums = {{-1,0,1,2,-1,-4}};
+		int [][] nums = {{-1,2,1,-4}};
+		int []target = {1};
 		int index = 0;
-		List<List<Integer>> result = threeSum2(nums[index]);
+		int result = threeSumClosest(nums[index], target[index]);
 		
-		System.out.println(result);			
+		System.out.println(result);						
 
 	}
 
