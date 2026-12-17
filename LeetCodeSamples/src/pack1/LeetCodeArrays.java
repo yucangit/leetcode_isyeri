@@ -474,119 +474,7 @@ public class LeetCodeArrays {
     }
     
     
-    public static void testCases() 
-	{
-    	/*
-		String [][] strs = {{"flower","flow","flight", ""},{"dog","racecar","car"}, {"cir","car"}};
-		int index = 2;
-		String result =  longestCommonPrefix(strs[index]);
-		System.out.println("sonuc : " + result);
-		*/
-    	
-    	/*
-		int [][] nums = {{0,2,1,3,4,6,5,7,8},{1024,512,256,128,64,32,16,8,4,2,1},{12,0,0,11,1}};
-		int index = 2;
-		int[] result = sortByBits(nums[index]);
-		printArrayContent(result, true);
-		*/
-    	
-    	/*
-		int [][] nums = {{3,2,3,2,2,2},{7,9,11},{1,8,16}};		
-		System.out.println(divideArray(nums[0]));
-		*/
-    	
-    	/*
-    	int [][] nums = {{1,2,3,4,5,6},{7,9,11},{1,8,16}};		
-		System.out.println(evenNumberBitwiseORs(nums[2]));
-    	*/
-    	
-    	/*
-    	int [][] nums = {{1,2,3},{4,3,2,1},{9},{1,9,2},{9,9,9},{9,9,1,9}};		
-		//System.out.println( plusOne(nums[0]) )
-		printArrayContent(plusOne(nums[5]),true);
-		*/
-		
-		//int a=1;
-		//System.out.println(Integer.toBinaryString(a)+"\nfirst index :" + Integer.toBinaryString(a).indexOf("1") + "\nlast index : " + Integer.toBinaryString(a).lastIndexOf("1"));
-		/*
-		int [][] nums = {{21, 4, 7},{21,21}};
-		System.out.println( sumFourDivisors(nums[1]) );
-		*/
-		
-		/*
-		//String [] words = new String[]{"pay","attention","practice","attend"};
-		//String pref = "at";
-		
-		
-		String [] words = new String[]{"leetcode","win","loops","success"};
-		String pref = "code";
-		
-		System.out.println(prefixCount(words,pref));		
-		*/
-		
-		
-		/*twoSum function
-		int []nums = new int[] {2,7,11,15};            int target = 9;
-		//int []nums = new int [] {3,2,4};               int target = 6;
-		//int []nums = new int [] {3,3};                  int target = 6;
-		
-		
-		int[] result = twoSum(nums,target);
-		System.out.println(result[0] + "," + result[1] );
-		*/
-		
-		/*int [] arr = {1,3,7,15};
-		int[] result = orArray(arr);
-		for(int i=0;i<result.length;i++)
-			System.out.println(result[i] + ",");
-		*/
-		
-		
-		/*
-		//String [] operations = new String [] {"--X","X++","X++"};
-		//String [] operations = new String [] {"++X","++X","X++"};
-		
-		String [] operations = new String [] {"X++","++X","--X","X--"};
-		
-		int result = finalValueAfterOperations(operations);
-		System.out.println(result);
-		*/
-		
-		/*
-		//int [] nums = {0,1,1,0};
-		//int [] nums = {0,3,2,1,3,2};
-		int [] nums = {7,1,5,4,3,4,6,0,9,5,8,2};
-		
-		int[] result = getSneakyNumbers(nums);
-		
-		for(int i=0;i<2;i++)
-			System.out.println(result[i]);
-		*/
-		
-		
-		/*
-		//int result = countConsistentStrings("ab", new String []{"ad","bd","aaab","baa","badab"});
-		//int result = countConsistentStrings("abc", new String []{"a","b","c","ab","ac","bc","abc"});
-		int result = countConsistentStrings("cad", new String []{"cc","acd","b","ba","bac","bad","ac","d"});
-		System.out.println(result);
-		*/
-	
-    	/*
-    	int [][] arr = { { 1,5,2,4,1,3,0} } ;
-		//int index =0; 
-		int result = peakValleyDifference(arr[0]);
-		System.out.println("Girdi :   " + Arrays.toString(arr[0]) + "\nCikti :  " + result );
-		*/
-	
-	
-    	/*
-    	int [] arr = { 122, 101 } ;
-		//int index =0; 
-		int []result = separateDigits(arr);
-		System.out.println("Girdi :   " + Arrays.toString(arr) + "\nCikti :  " + Arrays.toString(result) );
-		*/
-	}
-	
+    
     public static int peakValleyDifference(int[] nums) 
     {
         int sumPeaks = 0;    
@@ -776,6 +664,166 @@ public class LeetCodeArrays {
 		return sum;
     }
     
+    public static int sumCounts(List<Integer> nums) 
+    {
+    	/*
+		  Tarih         : 17.12.2026
+		  Durum         : Yapildi. 
+		  Problem Adi   : 2913. Subarrays Distinct Element Sum of Squares I
+		  Problem Link  : https://leetcode.com/problems/subarrays-distinct-element-sum-of-squares-i/description/ 
+		  Algoritma     : 
+		  Diger         : 
+		*/
+		
+    	int size = nums.size();
+    	
+    	int sum = size*1;                           //bir elemanlý subArray'ler
+    	String subArray="";
+    	Set<Integer> set = new HashSet<>();
+    	
+    	for(int n=2; n<=size; n++ ) 
+    	{      		
+    		for(int i=0; i<=size-n; i++)     //start index of subArray(offset)
+    		{
+    			subArray="";
+    			
+    			for(int j=0; j<n; j++) 
+    			{
+    				set.add(nums.get(i+j));
+    				subArray +=nums.get(i+j) + ",";
+    			}
+    			int setSize = set.size();
+    			sum += setSize*setSize;
+    			
+    			System.out.println("arr size : " + n + ",  subArray : " + subArray +   ",   setSize : " + set.size() + ",   set content : " + set.toString());
+    			set.clear();
+    		}
+    	}
+    	
+    	return sum;
+    }
+    
+    public static void testCases() 
+	{
+    	/*
+    	String [][] strs = {{"flower","flow","flight", ""},{"dog","racecar","car"}, {"cir","car"}};
+		int index = 2;
+		String result =  longestCommonPrefix(strs[index]);
+		System.out.println("sonuc : " + result);
+		*/
+    	
+    	/*
+		String [][] strs = {{"flower","flow","flight", ""},{"dog","racecar","car"}, {"cir","car"}};
+		int index = 2;
+		String result =  longestCommonPrefix(strs[index]);
+		System.out.println("sonuc : " + result);
+		*/
+    	
+    	/*
+		int [][] nums = {{0,2,1,3,4,6,5,7,8},{1024,512,256,128,64,32,16,8,4,2,1},{12,0,0,11,1}};
+		int index = 2;
+		int[] result = sortByBits(nums[index]);
+		printArrayContent(result, true);
+		*/
+    	
+    	/*
+		int [][] nums = {{3,2,3,2,2,2},{7,9,11},{1,8,16}};		
+		System.out.println(divideArray(nums[0]));
+		*/
+    	
+    	/*
+    	int [][] nums = {{1,2,3,4,5,6},{7,9,11},{1,8,16}};		
+		System.out.println(evenNumberBitwiseORs(nums[2]));
+    	*/
+    	
+    	/*
+    	int [][] nums = {{1,2,3},{4,3,2,1},{9},{1,9,2},{9,9,9},{9,9,1,9}};		
+		//System.out.println( plusOne(nums[0]) )
+		printArrayContent(plusOne(nums[5]),true);
+		*/
+		
+		//int a=1;
+		//System.out.println(Integer.toBinaryString(a)+"\nfirst index :" + Integer.toBinaryString(a).indexOf("1") + "\nlast index : " + Integer.toBinaryString(a).lastIndexOf("1"));
+		/*
+		int [][] nums = {{21, 4, 7},{21,21}};
+		System.out.println( sumFourDivisors(nums[1]) );
+		*/
+		
+		/*
+		//String [] words = new String[]{"pay","attention","practice","attend"};
+		//String pref = "at";
+		
+		
+		String [] words = new String[]{"leetcode","win","loops","success"};
+		String pref = "code";
+		
+		System.out.println(prefixCount(words,pref));		
+		*/
+		
+		
+		/*twoSum function
+		int []nums = new int[] {2,7,11,15};            int target = 9;
+		//int []nums = new int [] {3,2,4};               int target = 6;
+		//int []nums = new int [] {3,3};                  int target = 6;
+		
+		
+		int[] result = twoSum(nums,target);
+		System.out.println(result[0] + "," + result[1] );
+		*/
+		
+		/*int [] arr = {1,3,7,15};
+		int[] result = orArray(arr);
+		for(int i=0;i<result.length;i++)
+			System.out.println(result[i] + ",");
+		*/
+		
+		
+		/*
+		//String [] operations = new String [] {"--X","X++","X++"};
+		//String [] operations = new String [] {"++X","++X","X++"};
+		
+		String [] operations = new String [] {"X++","++X","--X","X--"};
+		
+		int result = finalValueAfterOperations(operations);
+		System.out.println(result);
+		*/
+		
+		/*
+		//int [] nums = {0,1,1,0};
+		//int [] nums = {0,3,2,1,3,2};
+		int [] nums = {7,1,5,4,3,4,6,0,9,5,8,2};
+		
+		int[] result = getSneakyNumbers(nums);
+		
+		for(int i=0;i<2;i++)
+			System.out.println(result[i]);
+		*/
+		
+		
+		/*
+		//int result = countConsistentStrings("ab", new String []{"ad","bd","aaab","baa","badab"});
+		//int result = countConsistentStrings("abc", new String []{"a","b","c","ab","ac","bc","abc"});
+		int result = countConsistentStrings("cad", new String []{"cc","acd","b","ba","bac","bad","ac","d"});
+		System.out.println(result);
+		*/
+	
+    	/*
+    	int [][] arr = { { 1,5,2,4,1,3,0} } ;
+		//int index =0; 
+		int result = peakValleyDifference(arr[0]);
+		System.out.println("Girdi :   " + Arrays.toString(arr[0]) + "\nCikti :  " + result );
+		*/
+	
+	
+    	/*
+    	int [] arr = { 122, 101 } ;
+		//int index =0; 
+		int []result = separateDigits(arr);
+		System.out.println("Girdi :   " + Arrays.toString(arr) + "\nCikti :  " + Arrays.toString(result) );
+		*/
+	}
+	
+    
 	public static void main(String[] args) {
 		
 		/*
@@ -787,10 +835,12 @@ public class LeetCodeArrays {
 		
 		//System.out.println( Integer.bitCount(4) );
 		
-		String [][] strs = {{"flower","flow","flight", ""},{"dog","racecar","car"}, {"cir","car"}};
-		int index = 2;
-		String result =  longestCommonPrefix(strs[index]);
+
+		
+		List<Integer> nums = new ArrayList<>(List.of(1,2,1));
+		int result =  sumCounts(nums);
 		System.out.println("sonuc : " + result);
+		
 		
 		
 		
