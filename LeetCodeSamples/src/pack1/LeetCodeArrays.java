@@ -472,9 +472,7 @@ public class LeetCodeArrays {
         
         return nums2[0] - nums1[0];
     }
-    
-    
-    
+            
     public static int peakValleyDifference(int[] nums) 
     {
         int sumPeaks = 0;    
@@ -525,7 +523,6 @@ public class LeetCodeArrays {
     	
     	return minAvg;
     }
-
     
     public static int[] separateDigits(int[] nums) 
     {
@@ -662,6 +659,35 @@ public class LeetCodeArrays {
         }
         
 		return sum;
+    }
+    
+    public static int maximum69Number (int num) 
+    {
+    	/*
+		  Tarih         : 18.12.2026
+		  Durum         : Çözüldü. 
+		  Problem Adi   : 1323. Maximum 69 Number
+		  Problem Link  : https://leetcode.com/problems/maximum-69-number/description/
+		  Algoritma     : 
+		  Diger         : 
+		*/		
+
+        char[] arr = (num + "").toCharArray();
+        
+        for(int i=0; i<arr.length; i++)    
+        {
+            if(arr[i]=='6') 
+            { 
+            	arr[i]='9'; 
+            	break;
+            }
+        }
+        
+        String updated = "";
+        for(int i=0; i<arr.length; i++)
+        	updated += arr[i] + "";
+        
+		return Integer.parseInt(updated);        
     }
     
     public static int sumCounts(List<Integer> nums) 
@@ -838,10 +864,10 @@ public class LeetCodeArrays {
 
 		
 		List<Integer> nums = new ArrayList<>(List.of(1,2,1));
-		int result =  sumCounts(nums);
-		System.out.println("sonuc : " + result);
+		//int result =  sumCounts(nums);
+		//System.out.println("sonuc : " + result);
 		
-		
+		maximum69Number(9669);
 		
 		
 		
